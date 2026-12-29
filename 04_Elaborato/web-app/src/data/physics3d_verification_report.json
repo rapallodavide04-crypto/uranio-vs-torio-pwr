@@ -1,0 +1,111 @@
+{
+  "generated_at": "2026-12-28T23:28:17.978Z",
+  "all_passed": true,
+  "checks": [
+    {
+      "id": "P1",
+      "title": "Conservazione volume 3D al variare di H/D",
+      "passed": true,
+      "metric": "err. rel. max = 3.40e-16",
+      "detail": "V ∝ R²·H invariato su tutto l’intervallo H/D ∈ [0.45, 2.0]"
+    },
+    {
+      "id": "P2",
+      "title": "Campionamento Monte Carlo da r·J₀(ν₀r/R)·cos(πz/H)",
+      "passed": true,
+      "metric": "⟨r⟩=0.5109 (rif 0.5103), ⟨|z|⟩=0.3648 (rif 0.3634)",
+      "detail": "N = 25000 campioni stocastici; scarto r=0.12%, z=0.40% (< 1.5%)"
+    },
+    {
+      "id": "P3",
+      "title": "Invarianza rateo fissioni a P costante & drenaggio ¹⁰B → 0",
+      "passed": true,
+      "metric": "Fissioni=12 cost., Neutroni 115→171, Boro 80→0",
+      "detail": "Σ_f·Φ̄ = P/(V·E_f) costante; popolazione neutronica ↑ con Φ̄(t), ¹⁰B = 0 a t*"
+    },
+    {
+      "id": "P4",
+      "title": "Minimo fughe (1 − P_NL) al buckling ottimale B²",
+      "passed": true,
+      "metric": "1−P_NL: 0.045% @0.924 < 0.045% @1.0 < 0.053% @1.8",
+      "detail": "Le scie di fuga corallo scalano monotonicamente con 1 − P_NL = L²B²/(1 + L²B²)"
+    },
+    {
+      "id": "P5",
+      "title": "Risposta termica ΔT = +20 °C (θ₁ stabile vs θ₂ divergente)",
+      "passed": true,
+      "metric": "mul(θ₁)=0.48 (6 ev) vs mul(θ₂)=1.85 (22 ev)",
+      "detail": "Feedback negativo su θ₁ smorza la cascata; feedback positivo su θ₂ la amplifica"
+    },
+    {
+      "id": "P6",
+      "title": "Cinematica condivisa scattering elastico su ¹H & isotropia",
+      "passed": true,
+      "metric": "⟨μ_lab⟩=0.6676 (rif 0.6667), ⟨λ⟩=0.2199 (rif 0.22), |⟨u⟩|=0.0032",
+      "detail": "N = 30000 collisioni su ¹H: deviazione in avanti √u, volo libero esponenziale e isotropia unitaria"
+    },
+    {
+      "id": "P7",
+      "title": "Micro-cella 4 fattori (p, f, ΔT = +20 °C) & continuità termica",
+      "passed": true,
+      "metric": "P_res: θ₁=0.71→0.74 | P_H2O: θ₂=0.55→0.53",
+      "detail": "In θ₁ cresce 1−p e cala il flusso; in θ₂ calano H₂O e catture parassite 1−f facendo divergere la cascata"
+    },
+    {
+      "id": "P8",
+      "title": "Distribuzione statica 2D: ¹⁰B uniforme (Halton 2D) & breeding Helmholtz",
+      "passed": true,
+      "metric": "quad=[17,17,15,15], corr=-0.059, ⟨|x_breed|⟩=0.342 (< 0.42)",
+      "detail": "Halton (2,3) elimina le bande diagonali del boro; i nuclei di breeding si concentrano al centro J₀·cos"
+    },
+    {
+      "id": "P9",
+      "title": "Fissione asimmetrica (ν JANIS, massa & q.d.m.) e velocità shiftate",
+      "passed": true,
+      "metric": "⟨ν_U⟩=2.427 (rif 2.4298), ⟨ν_Th⟩=2.481 (rif 2.4852), v_L/v_H=1.44",
+      "detail": "Campionamento stocastico ν∈{2,3} fedele a JANIS, A_L+A_H+ν=A* e velocità rallentate in modo uniforme"
+    },
+    {
+      "id": "P10",
+      "title": "Atlante 3D Nuclei vs Sezioni d’Urto JANIS (raggi fm, cluster Z+N, area σ)",
+      "passed": true,
+      "metric": "9 specie, maxErr(σ)=2.4e-16, ¹⁰B/²³⁵U σ=5.60× (R=0.35×), r_σ(¹⁶O)=0.078<3.15 fm",
+      "detail": "Cluster 3D esatti (Z protoni + N neutroni in R_phys), parità JANIS, r_σ(¹⁶O) < R e inversione quantistica ¹⁰B vs ²³⁵U vs ²³⁸U"
+    },
+    {
+      "id": "P11",
+      "title": "Scale fisiche assolute 3D (¹⁰B ppm, Φ̄, N₁), direzionalità fughe H/D & sottocriticità",
+      "passed": true,
+      "metric": "¹⁰B=[0.04,0.26,0.40,0.92], Φ=[0.26,1.00,1.48], radShare@opt=0.667",
+      "detail": "Ogni variazione parametrica (e, ρ₀, U vs Th, H/D, sottocriticità) produce risposta fisica monotona sulle particelle 3D già a t = 0"
+    },
+    {
+      "id": "P12",
+      "title": "Ordinamento JANIS completo (¹⁰B > ²³⁹Pu > ²³⁵U > H₂O > ¹H > ²³⁸U > ¹⁶O > n) & Impianto P, V, T",
+      "passed": true,
+      "metric": "r(¹⁰B)=0.0282 > r(²³⁹Pu)=0.0260 > r(²³⁵U)=0.0254 > r(n)=0.0084, fisP/V=6→28",
+      "detail": "Tutte le specie (Macro, Micro, Scarti, Breeding Pu-239/U-233, Neutrone) scalano da JANIS e rispondono dinamicamente a P, V, T ed e"
+    },
+    {
+      "id": "P13",
+      "title": "Cinetica neutronica E ↔ v (2 MeV → 0.049 eV) & palette unica condivisa",
+      "passed": true,
+      "metric": "v(2MeV)=19561 km/s, v(th)=3.07 km/s, colori=14/14, parity=true",
+      "detail": "Relazione fisica v = √(2E/m_n), rallentamento monotono su ¹H fino a 300 °C e Single Source of Truth cromatica tra Reattore 3D e Atlante"
+    },
+    {
+      "id": "P14",
+      "title": "Trasporto macroscopico JANIS (Σx/Σt, λfast/λth esatto & dipendenza U vs Th / B10 / T)",
+      "passed": true,
+      "metric": "U: Psc=89.3%, Pf=7.7%, λ=0.81/4.90cm (6.04×) | Th: Psc=71.8%, Pf=22.3%, λ=0.60/3.95cm",
+      "detail": "Zero probabilità hardcoded: ogni canale d’urto termico e rapporto λ_fast/λ_th deriva dalle Σ macroscopiche JANIS"
+    },
+    {
+      "id": "P15",
+      "title": "Fattori di picco (Fq=3.64), burnup GWd/tHM & cinetica puntiforme Inhour (β_eff U vs Th)",
+      "passed": true,
+      "metric": "Fq=3.64, q̄'''=88.6→q'''max=322.4 MW/m³, BU=31.3 GWd/tHM | +300 pcm: U=0.46$ vs Th=1.15$ (pronta)",
+      "detail": "Costanti analitiche J0·cos, metriche industriali GWd/tHM & MW/tHM e divergenza pronta di ²³³U (+300 pcm > 260 pcm)"
+    }
+  ]
+}

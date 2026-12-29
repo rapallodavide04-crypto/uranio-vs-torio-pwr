@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="Cache-Control" content="no-cache, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta name="theme-color" content="#080E1A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Confronto Ciclo Uranio vs Torio — Laboratorio Interattivo 3D | Prova Finale EIN</title>
+    <meta
+      name="description"
+      content="Simulatore interattivo 3D e percorso scientifico di confronto tra ciclo U-235/U-238 e ciclo U-233/Th-232 in reattore di potenza omogeneo."
+    />
+    <script>
+      (function () {
+        var vw = window.innerWidth || 1440;
+        var vh = window.innerHeight || 900;
+        if (vw < 1440 || vh < 900) {
+          var s = Math.max(0.15, Math.min(vw / 1440, vh / 900));
+          var virtW = Math.min(1920, Math.max(1440, vw / s));
+          var virtH = Math.min(1080, Math.max(900, vh / s));
+          var rendW = Math.min(vw, virtW * s);
+          var rendH = Math.min(vh, virtH * s);
+          var r = document.documentElement;
+          r.classList.add('is-viewport-scaled');
+          if (vw - rendW > 2 || vh - rendH > 2) r.classList.add('has-viewport-margins');
+          r.style.setProperty('--app-vw', virtW.toFixed(2) + 'px');
+          r.style.setProperty('--app-vh', virtH.toFixed(2) + 'px');
+          r.style.setProperty('--app-scale', s.toFixed(6));
+          r.style.setProperty('--app-rendered-w', rendW.toFixed(2) + 'px');
+          r.style.setProperty('--app-rendered-h', rendH.toFixed(2) + 'px');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

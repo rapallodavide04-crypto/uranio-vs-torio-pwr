@@ -1,0 +1,20 @@
+# Dipendenze e build Node/Vite
+04_Elaborato/web-app/node_modules/
+04_Elaborato/web-app/dist/
+04_Elaborato/web-app/dist-standalone/
+04_Elaborato/web-app/*.tsbuildinfo
+
+# Cache Python
+**/__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# File di ambiente e sistema
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,40 @@
+{
+  "name": "reattore-u-vs-th-webapp",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:quiet": "tsc -b && vite build --logLevel warn",
+    "build:standalone": "tsc -b && vite build --config vite.standalone.config.ts",
+    "preview": "vite preview",
+    "verify:physics": "npx tsx src/physics/verifyParity.ts",
+    "verify:3d": "npx tsx src/physics/verify3DPhysics.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/jetbrains-mono": "^6.0.1",
+    "katex": "^0.16.21",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.173.0"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.7",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.173.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "^1.65.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@^4.34.0"
+  }
+}

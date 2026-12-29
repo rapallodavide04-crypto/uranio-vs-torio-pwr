@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "descrizione": "Dati nucleari valutati e parametri operativi di riferimento per il confronto ciclo U-235/U-238 vs U-233/Th-232",
+    "libreria_riferimento": "ENDF/B-VIII.0 (JANIS — OECD/NEA)",
+    "fonti_corso": [
+      "00_Materiali_Corso/Formulario EIN.pdf (Sez. 4, Eq. 36-39)",
+      "00_Materiali_Corso/Fisica_del_Reattore/9. Progetto del reattore omogeneo.pdf (Pag. 9 Tab. 5.2 e Tab. 8-1, Pag. 12 Tab. 7-2)"
+    ],
+    "note": "Sezioni d'urto termiche valutate a E0 = 0.0253 eV (T0 = 293.6 K). Fattori di Westcott g(300 C) interpolati linearmente tra 200 C e 400 C dalla Tabella 8-1 di Lezione 9."
+  },
+  "condizioni_operative": {
+    "T0_K": 293.6,
+    "T_op_C": 300.0,
+    "T_op_K": 573.15,
+    "P_sys_bar": 155.0,
+    "rho_H2O_20C_g_cm3": 1.0,
+    "rho_H2O_300C_g_cm3": 0.720,
+    "M_H2O_g_mol": 18.015,
+    "L_M2_20C_cm2": 8.1,
+    "E_fission_MeV": 200.0
+  },
+  "nuclidi": {
+    "U235": {
+      "A_g_mol": 235.0439,
+      "sigma_f_0_b": 586.7,
+      "sigma_c_0_b": 99.4,
+      "sigma_s_b": 14.11,
+      "nu": 2.4298,
+      "xi": 0.00849,
+      "g_a_300C": 0.93755,
+      "g_f_300C": 0.93095,
+      "I_inf_c_b": 142.0,
+      "I_inf_f_b": 277.0
+    },
+    "U238": {
+      "A_g_mol": 238.0508,
+      "sigma_f_0_b": 0.0,
+      "sigma_c_0_b": 2.684,
+      "sigma_s_b": 9.3,
+      "nu": 0.0,
+      "xi": 0.00838,
+      "g_a_300C": 1.00670,
+      "g_f_300C": 1.0,
+      "I_inf_c_b": 276.0,
+      "a_L9": 2.73,
+      "c_L9": 0.486
+    },
+    "U233": {
+      "A_g_mol": 233.0396,
+      "sigma_f_0_b": 534.1,
+      "sigma_c_0_b": 42.3,
+      "sigma_s_b": 12.2,
+      "nu": 2.4852,
+      "xi": 0.00856,
+      "g_a_300C": 0.99915,
+      "g_f_300C": 1.00465,
+      "I_inf_c_b": 138.0,
+      "I_inf_f_b": 775.0
+    },
+    "Th232": {
+      "A_g_mol": 232.0381,
+      "sigma_f_0_b": 0.0,
+      "sigma_c_0_b": 7.338,
+      "sigma_s_b": 12.6,
+      "nu": 0.0,
+      "xi": 0.00860,
+      "g_a_300C": 1.0,
+      "g_f_300C": 1.0,
+      "I_inf_c_b": 84.5,
+      "a_L9": 8.33,
+      "c_L9": 0.253
+    },
+    "Pu239": {
+      "A_g_mol": 239.0522,
+      "sigma_f_0_b": 747.4,
+      "sigma_c_0_b": 270.14,
+      "sigma_s_b": 8.1,
+      "nu": 2.8769,
+      "xi": 0.00834,
+      "g_a_300C": 1.61465,
+      "g_f_300C": 1.47160,
+      "I_inf_c_b": 179.0,
+      "I_inf_f_b": 301.0
+    },
+    "H1": {
+      "A_g_mol": 1.0078,
+      "sigma_f_0_b": 0.0,
+      "sigma_c_0_b": 0.3326,
+      "sigma_s_b": 20.47,
+      "xi": 1.0,
+      "g_a_300C": 1.0
+    },
+    "O16": {
+      "A_g_mol": 15.9949,
+      "sigma_f_0_b": 0.0,
+      "sigma_c_0_b": 0.00019,
+      "sigma_s_b": 3.85,
+      "xi": 0.120,
+      "g_a_300C": 1.0
+    },
+    "B10": {
+      "A_g_mol": 10.0129,
+      "sigma_f_0_b": 0.0,
+      "sigma_c_0_b": 3844.0,
+      "sigma_s_b": 2.2,
+      "xi": 0.187,
+      "g_a_300C": 1.0
+    }
+  }
+}

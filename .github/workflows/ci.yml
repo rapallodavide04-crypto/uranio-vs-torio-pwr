@@ -1,0 +1,71 @@
+name: CI — Verifica Fisica & Build Web App 3D
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  physics-python:
+    name: Verifica Fisica Python & Parità JANIS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installa dipendenze numeriche
+        run: python -m pip install --upgrade pip numpy scipy
+
+      - name: Esegui verifica fisica Python
+        run: python 03_Codice/verifica_fisica.py
+
+      - name: Verifica sincronizzazione dati JANIS
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+          a = json.loads(Path('02_Dati_JANIS/dati_nucleari.json').read_text(encoding='utf-8'))
+          b = json.loads(Path('04_Elaborato/web-app/src/data/dati_nucleari.json').read_text(encoding='utf-8'))
+          assert a == b, 'dati_nucleari.json disallineato!'
+          print('OK: dati_nucleari.json sincronizzato 1:1')
+          "
+
+  webapp-verify-and-build:
+    name: Web App 3D — Parità Fisica & Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 04_Elaborato/web-app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 04_Elaborato/web-app/package-lock.json
+
+      - name: Installa dipendenze Web App
+        run: npm ci
+
+      - name: Parità numerica Python <-> TypeScript (< 1e-6)
+        run: npm run verify:physics
+
+      - name: Verifica fisica 3D
+        run: npm run verify:3d
+
+      - name: Build produzione Vite + TypeScript
+        run: npm run build:quiet

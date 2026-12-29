@@ -1,0 +1,300 @@
+{
+  "generated_at": "2026-12-27T14:24:30.232372+00:00",
+  "design_point": {
+    "P_th_MW": 3000.0,
+    "D_cm": 360.0,
+    "H_cm": 332.54758388103846,
+    "H_over_D_opt_B2": 0.9237432885584401,
+    "V_m3": 33.84922110626647,
+    "B2_cm2": 0.00026774009087810727,
+    "N_M_cm3": 2.406850595170691e+22,
+    "L_M2_cm2": 21.831126631076977,
+    "e_default": 0.12,
+    "rho_pcm_default": 5000.0,
+    "K_T_default": 1.0526315789473684,
+    "resonance_mode_default": "janis_inf"
+  },
+  "thresholds": {
+    "IAEA_LEU_max_e": 0.2,
+    "beta_eff_pcm": {
+      "U_Pu": 650.0,
+      "Th_U": 260.0
+    },
+    "N_solid_limit_cm3": {
+      "U_Pu": 2.446501653045958e+22,
+      "Th_U": 2.280768353279806e+22
+    },
+    "cycle_window_months": [
+      6.0,
+      12.0
+    ]
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "title": "Conservazione della potenza termica P = V\u00b7Ef\u00b7\u03a3f(t)\u00b7\u03a6\u0304(t)",
+      "passed": true,
+      "metric": "max err. rel. = 1.59e-16",
+      "detail": "Verifica su tutti i cicli (U/Th, Base/Breeding) che il flusso salga in modo esatto al calare di \u03a3f(t)."
+    },
+    {
+      "id": "V2",
+      "title": "Identita' critica k_eff(t, N_V) = 1 e controverifica analitica N_V",
+      "passed": true,
+      "metric": "max |k_eff-1| = 2.22e-16 | bisezione vs analitica = 7.48e-14",
+      "detail": "La bisezione numerica coincide con la soluzione analitica chiusa \u03a3a,V = \u03b7\u03b5p\u03a3a,F - \u03a3a,F - \u03a3a,M(1+B\u00b2L_M\u00b2)."
+    },
+    {
+      "id": "V3",
+      "title": "Monotonicita' decrescente di N_V(t) e azzeramento esatto a t*",
+      "passed": true,
+      "metric": "monotona=True | N_V(t*)=0=True",
+      "detail": "Il boro B-10 parte dal massimo a t=0, decresce strettamente e si annulla esattamente al tempo t* di fine ciclo."
+    },
+    {
+      "id": "V4",
+      "title": "Stabilita' intrinseca in \u03b8\u2081 (sotto-moderato) vs instabilita' in \u03b8\u2082",
+      "passed": true,
+      "metric": "\u0394T=+20\u00b0C U: \u03b8\u2081 -2880 pcm | \u03b8\u2082 +2044 pcm",
+      "detail": "In \u03b8\u2081 la dilatazione termica dell'acqua riduce \u03b8 e k_eff (feedback negativo); in \u03b8\u2082 aumenta k_eff (feedback positivo)."
+    },
+    {
+      "id": "V5",
+      "title": "Limiti asintotici 4 fattori e ottimi geometrici S/V (H/D=1) vs B\u00b2 (H/D\u22480.924)",
+      "passed": true,
+      "metric": "H/D_B2=0.9237 (B\u00b2=2.6774e-04) vs H/D=1 (B\u00b2=2.6848e-04)",
+      "detail": "Confermati f\u21921,p\u21920 per \u03b8\u21920; f\u21920,p\u21921 per \u03b8\u2192\u221e; P_NL=1 per V\u2192\u221e; e i due minimi distinti di S/V e B\u00b2."
+    },
+    {
+      "id": "V6",
+      "title": "Convergenza temporale del passo di integrazione (\u0394t = 1 d vs 0.25 d)",
+      "passed": true,
+      "metric": "t*(1d)=318.59 d vs t*(0.25d)=318.44 d (err=0.046%)",
+      "detail": "Lo schema esponenziale locale con \u0394t = 1 giorno garantisce accuratezza migliore dello 0.1% su t*."
+    },
+    {
+      "id": "S5",
+      "title": "Limite densita' fisica solida N_F < N_UO2/ThO2 (motivazione scelta I_\u221e JANIS)",
+      "passed": true,
+      "metric": "JANIS U: 2.29e+21 (< 2.45e+22) | L9 U: 4.51e+22 (VIOLA)",
+      "detail": "Dimostra fisicamente perche' il modello omogeneo adotta I_\u221e da JANIS: correlazione_L9 spinge \u03b8\u2081<1 superando la densita' dell'UO\u2082 solido."
+    }
+  ],
+  "all_passed": true,
+  "thermal_perturbations": {
+    "U_Pu_theta1": {
+      "dT_C": 20.0,
+      "rho_H2O_before": 0.72,
+      "rho_H2O_after": 0.6779999999999999,
+      "theta_before": 10.513855163948346,
+      "theta_after": 9.900546946051357,
+      "k_eff_before": 1.0526315789473677,
+      "k_eff_after": 1.021658892125538,
+      "delta_k_eff": -0.03097268682182963,
+      "delta_rho_pcm": -2880.0270528181964,
+      "alpha_T_pcm_per_K": -144.00135264090983
+    },
+    "U_Pu_theta2": {
+      "dT_C": 20.0,
+      "rho_H2O_before": 0.72,
+      "rho_H2O_after": 0.6779999999999999,
+      "theta_before": 93.40652377605056,
+      "theta_after": 87.95780988911427,
+      "k_eff_before": 1.0526315789473684,
+      "k_eff_after": 1.0757738665086665,
+      "delta_k_eff": 0.023142287561298103,
+      "delta_rho_pcm": 2043.6612068467725,
+      "alpha_T_pcm_per_K": 102.18306034233862
+    },
+    "Th_U_theta1": {
+      "dT_C": 20.0,
+      "rho_H2O_before": 0.72,
+      "rho_H2O_after": 0.6779999999999999,
+      "theta_before": 2.6552176909487697,
+      "theta_after": 2.5003299923100912,
+      "k_eff_before": 1.0526315789473895,
+      "k_eff_after": 1.0108568591346072,
+      "delta_k_eff": -0.041774719812782246,
+      "delta_rho_pcm": -3925.9746287043486,
+      "alpha_T_pcm_per_K": -196.29873143521743
+    },
+    "Th_U_theta2": {
+      "dT_C": 20.0,
+      "rho_H2O_before": 0.72,
+      "rho_H2O_after": 0.6779999999999999,
+      "theta_before": 110.57430030184342,
+      "theta_after": 104.12413278423587,
+      "k_eff_before": 1.0526315789473668,
+      "k_eff_after": 1.0823813832728981,
+      "delta_k_eff": 0.029749804325531315,
+      "delta_rho_pcm": 2611.1234492776825,
+      "alpha_T_pcm_per_K": 130.55617246388414
+    }
+  },
+  "benchmarks": {
+    "janis_inf_U_Pu_breed0": {
+      "cycle": "U_Pu",
+      "e": 0.12,
+      "rho_pcm": 5000.0,
+      "K_T": 1.0526315789473684,
+      "breeding": false,
+      "resonance_mode": "janis_inf",
+      "theta_1": 10.513855163948346,
+      "theta_2": 93.40652377605056,
+      "theta_peak": 29.570352879168816,
+      "k_eff_peak": 1.3144213557926352,
+      "N_F0_cm3": 2.2892179487346377e+21,
+      "m_fiss_0_kg": 3629.235499925055,
+      "m_fert_0_kg": 26954.86972320533,
+      "m_tot_0_kg": 30584.105223130387,
+      "t_star_days": 318.58681963674724,
+      "t_star_months": 10.466918098948575,
+      "phi_0": 29062470859457.035,
+      "phi_end": 43131794075431.3,
+      "N_V_0_cm3": 2.714514766890769e+18,
+      "N_V_0_ppm_mass": 62.68573011706578,
+      "N_3_end_cm3": 0.0,
+      "state_t0": {
+        "theta": 10.513855163948346,
+        "fiss_frac": 0.12,
+        "eta": 2.00149803461521,
+        "p": 0.5724324204221484,
+        "eps": 1.0,
+        "f": 0.919183262046332,
+        "I_b": 276.0,
+        "k_inf": 1.053128820331569,
+        "L2_cm2": 1.764320440177088,
+        "P_NL": 0.999527843721868,
+        "k_eff": 1.0526315789473677,
+        "Sigma_f_cm1": 0.09516990829407616
+      }
+    },
+    "janis_inf_U_Pu_breed1": {
+      "cycle": "U_Pu",
+      "e": 0.12,
+      "rho_pcm": 5000.0,
+      "K_T": 1.0526315789473684,
+      "breeding": true,
+      "resonance_mode": "janis_inf",
+      "theta_1": 10.513855163948346,
+      "theta_2": 93.40652377605056,
+      "theta_peak": 29.570352879168816,
+      "k_eff_peak": 1.3144213557926352,
+      "N_F0_cm3": 2.2892179487346377e+21,
+      "m_fiss_0_kg": 3629.235499925055,
+      "m_fert_0_kg": 26954.86972320533,
+      "m_tot_0_kg": 30584.105223130387,
+      "t_star_days": 338.1069587826409,
+      "t_star_months": 11.108236838854731,
+      "phi_0": 29062470859457.035,
+      "phi_end": 43140348335616.62,
+      "N_V_0_cm3": 2.714514766890769e+18,
+      "N_V_0_ppm_mass": 62.68573011706578,
+      "N_3_end_cm3": 2.1744615800689434e+18,
+      "state_t0": {
+        "theta": 10.513855163948346,
+        "fiss_frac": 0.12,
+        "eta": 2.00149803461521,
+        "p": 0.5724324204221484,
+        "eps": 1.0,
+        "f": 0.919183262046332,
+        "I_b": 276.0,
+        "k_inf": 1.053128820331569,
+        "L2_cm2": 1.764320440177088,
+        "P_NL": 0.999527843721868,
+        "k_eff": 1.0526315789473677,
+        "Sigma_f_cm1": 0.09516990829407616
+      }
+    },
+    "janis_inf_Th_U_breed0": {
+      "cycle": "Th_U",
+      "e": 0.12,
+      "rho_pcm": 5000.0,
+      "K_T": 1.0526315789473684,
+      "breeding": false,
+      "resonance_mode": "janis_inf",
+      "theta_1": 2.6552176909487697,
+      "theta_2": 110.57430030184342,
+      "theta_peak": 15.204774296561448,
+      "k_eff_peak": 1.6584029104279687,
+      "N_F0_cm3": 9.064607408180791e+21,
+      "m_fiss_0_kg": 14248.126061568542,
+      "m_fert_0_kg": 104037.22256862588,
+      "m_tot_0_kg": 118285.34863019442,
+      "t_star_days": 1402.6923432291042,
+      "t_star_months": 46.084348032167696,
+      "phi_0": 7470948724182.517,
+      "phi_end": 11162319879339.303,
+      "N_V_0_cm3": 9.599246147449434e+18,
+      "N_V_0_ppm_mass": 221.67341311446705,
+      "N_3_end_cm3": 0.0,
+      "state_t0": {
+        "theta": 2.6552176909487697,
+        "fiss_frac": 0.12,
+        "eta": 2.11762864991263,
+        "p": 0.5087700597613733,
+        "eps": 1.0,
+        "f": 0.9771540467342743,
+        "I_b": 84.5,
+        "k_inf": 1.0527721433120605,
+        "L2_cm2": 0.49875289875172496,
+        "P_NL": 0.9998664816830841,
+        "k_eff": 1.0526315789473895,
+        "Sigma_f_cm1": 0.3702170619296324
+      }
+    },
+    "janis_inf_Th_U_breed1": {
+      "cycle": "Th_U",
+      "e": 0.12,
+      "rho_pcm": 5000.0,
+      "K_T": 1.0526315789473684,
+      "breeding": true,
+      "resonance_mode": "janis_inf",
+      "theta_1": 2.6552176909487697,
+      "theta_2": 110.57430030184342,
+      "theta_peak": 15.204774296561448,
+      "k_eff_peak": 1.6584029104279687,
+      "N_F0_cm3": 9.064607408180791e+21,
+      "m_fiss_0_kg": 14248.126061568542,
+      "m_fert_0_kg": 104037.22256862588,
+      "m_tot_0_kg": 118285.34863019442,
+      "t_star_days": 1687.4799371742463,
+      "t_star_months": 55.440819291145665,
+      "phi_0": 7470948724182.517,
+      "phi_end": 11530577205832.094,
+      "N_V_0_cm3": 9.599246147449434e+18,
+      "N_V_0_ppm_mass": 221.67341311446705,
+      "N_3_end_cm3": 3.932525436158717e+19,
+      "state_t0": {
+        "theta": 2.6552176909487697,
+        "fiss_frac": 0.12,
+        "eta": 2.11762864991263,
+        "p": 0.5087700597613733,
+        "eps": 1.0,
+        "f": 0.9771540467342743,
+        "I_b": 84.5,
+        "k_inf": 1.0527721433120605,
+        "L2_cm2": 0.49875289875172496,
+        "P_NL": 0.9998664816830841,
+        "k_eff": 1.0526315789473895,
+        "Sigma_f_cm1": 0.3702170619296324
+      }
+    }
+  },
+  "equal_duration_comparison": {
+    "target_t_star_days": 318.58681963674724,
+    "target_t_star_months": 10.466918098948575,
+    "Th_U_matched": {
+      "e": 0.059555138416261456,
+      "theta_1": 3.487915920474212,
+      "theta_2": 46.62449686851096,
+      "N_F0_cm3": 6.900540752838615e+21,
+      "m_fiss_0_kg": 5383.068012104584,
+      "m_fert_0_kg": 84639.58805180324,
+      "m_tot_0_kg": 90022.65606390782,
+      "t_star_days": 318.58681972716016,
+      "t_star_months": 10.46691810191902,
+      "N_V_0_ppm_mass": 94.98367706062209
+    }
+  }
+}
